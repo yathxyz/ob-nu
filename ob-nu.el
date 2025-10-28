@@ -48,7 +48,7 @@
 (add-to-list 'org-babel-tangle-lang-exts '("nu" . "nu"))
 
 (defvar org-babel-default-header-args:nu
-  '((:results . "output"))
+  '((:results . "raw"))
   "Default header arguments for Nushell source blocks.")
 
 (defun org-babel-expand-body:nu (body params &optional processed-params)
@@ -56,8 +56,10 @@
 When provided, PROCESSED-PARAMS is used directly instead of recalculating it."
   (let* ((processed (or processed-params (org-babel-process-params params)))
          (vars (org-babel--get-vars processed))
-         (assignments (org-babel-nu--vars-to-bindings vars)))
-    (string-join (delq nil (list assignments body)) "\n")))
+         (assignments (org-babel-nu--vars-to-bindings vars))
+         (env-setup "$env.config.table.mode = \"markdown\""))
+    ;; Ensure Nushell results render tables in markdown mode for Org consumption.
+    (string-join (delq nil (list env-setup assignments body)) "\n")))
 
 (defun org-babel-nu--vars-to-bindings (vars)
   "Return Nushell `let` assignments for VARS."
