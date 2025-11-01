@@ -136,5 +136,7 @@ BODY is the source inside the block.  PARAMS is the header alist."
       (error "Nushell blocks do not currently support :session"))
     nil))
 
+(add-to-list 'org-src-lang-modes '("nu". nushell))
+
 (provide 'ob-nu)
 ;;; ob-nu.el ends here
